@@ -1,26 +1,238 @@
 @import "tailwindcss";
 
+/* ============================================================
+   JolliBINI V2 Collection Tracker — Design Tokens
+   Palette: Jollibee red, cream, gold, soft pink on a deep warm
+   backdrop. All colors live here as variables — components never
+   hardcode hex values.
+   ============================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand */
+  --jolli-red: #e31837;
+  --jolli-red-deep: #a80f27;
+  --jolli-red-glow: #ff4d64;
+  --gold: #e6b84f;
+  --gold-deep: #b8892e;
+  --cream: #fff4e4;
+  --cream-dim: #efdcc4;
+  --soft-pink: #f6bfc9;
+
+  /* Surfaces (deep warm backdrop) */
+  --bg-base: #170b0d;
+  --bg-raised: #241214;
+  --bg-overlay: #2f181b;
+  --line: #48272b;
+  --line-soft: #351c20;
+
+  /* Text */
+  --text-hi: var(--cream);
+  --text-mid: #cfae9b;
+  --text-low: #9a7568;
+
+  /* shadcn semantic tokens */
+  --background: var(--bg-base);
+  --foreground: var(--text-hi);
+  --card: var(--bg-raised);
+  --card-foreground: var(--text-hi);
+  --popover: var(--bg-overlay);
+  --popover-foreground: var(--text-hi);
+  --primary: var(--jolli-red);
+  --primary-foreground: var(--cream);
+  --secondary: var(--bg-overlay);
+  --secondary-foreground: var(--text-hi);
+  --muted: var(--bg-overlay);
+  --muted-foreground: var(--text-mid);
+  --accent: #3a1e22;
+  --accent-foreground: var(--text-hi);
+  --destructive: #ff5c5c;
+  --border: var(--line-soft);
+  --input: var(--line);
+  --ring: var(--gold);
+
+  --radius: 1rem;
+
+  /* Motion (Emil Kowalski rules: transform/opacity, ease-out) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 180ms;
+  --dur-med: 320ms;
+  --dur-slow: 480ms;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-jolli-red: var(--jolli-red);
+  --color-jolli-red-deep: var(--jolli-red-deep);
+  --color-jolli-red-glow: var(--jolli-red-glow);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-cream: var(--cream);
+  --color-cream-dim: var(--cream-dim);
+  --color-soft-pink: var(--soft-pink);
+  --color-bg-base: var(--bg-base);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-overlay: var(--bg-overlay);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-text-hi: var(--text-hi);
+  --color-text-mid: var(--text-mid);
+  --color-text-low: var(--text-low);
+
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-hi);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  /* Layered warm backdrop: soft red bloom top, gold haze bottom, grain */
+  background-image:
+    radial-gradient(1100px 520px at 50% -180px, rgba(227, 24, 55, 0.18), transparent 70%),
+    radial-gradient(900px 480px at 85% 110%, rgba(230, 184, 79, 0.07), transparent 70%),
+    radial-gradient(700px 420px at 8% 60%, rgba(246, 191, 201, 0.05), transparent 70%);
+  background-attachment: fixed;
+}
+
+/* Subtle film grain over the backdrop, pure CSS (no external assets) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--jolli-red);
+  color: var(--cream);
+}
+
+/* Focus visibility (a11y) */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Glass control bar */
+.glass {
+  background: color-mix(in srgb, var(--bg-raised) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+/* Denser glass for surfaces that float over busy content (sticky bar) */
+.glass-strong {
+  background: color-mix(in srgb, var(--bg-raised) 92%, transparent);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.7);
+}
+/* Keep glass surfaces legible where backdrop-filter is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .glass-strong {
+    background: color-mix(in srgb, var(--bg-raised) 97%, transparent);
+  }
+}
+
+/* Gold-foil border for the rare OT8 card */
+.foil-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--bg-raised), var(--bg-raised)) padding-box,
+    linear-gradient(130deg, var(--gold-deep), var(--gold) 30%, var(--cream) 50%, var(--gold) 70%, var(--gold-deep)) border-box;
+}
+
+/* Holo sheen sweep on hover (transform/opacity only) */
+.holo-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgba(255, 244, 228, 0.16) 44%,
+    rgba(246, 191, 201, 0.22) 50%,
+    rgba(230, 184, 79, 0.16) 56%,
+    transparent 68%
+  );
+  transform: translateX(-60%);
+  transition: transform 700ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+.group\/card:hover .holo-sheen,
+.group\/card:focus-visible .holo-sheen {
+  opacity: 1;
+  transform: translateX(60%);
+}
+
+/* Owned reveal glow */
+.owned-glow {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--gold) 55%, transparent),
+    0 6px 28px -6px color-mix(in srgb, var(--jolli-red) 45%, transparent),
+    0 2px 10px -2px color-mix(in srgb, var(--gold) 30%, transparent);
+}
+
+/* Binder pocket sleeve look for Album view */
+.sleeve {
+  background:
+    linear-gradient(160deg, rgba(255, 244, 228, 0.06), rgba(255, 244, 228, 0.015) 55%),
+    var(--bg-raised);
+  border: 1px solid var(--line-soft);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 228, 0.06),
+    inset 0 -10px 24px -18px rgba(0, 0, 0, 0.8);
+}
+.sleeve::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.09) 0%, transparent 30%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
