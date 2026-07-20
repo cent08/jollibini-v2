@@ -190,8 +190,7 @@ function CollectibleCardInner({
         {rare && <span className="holo-sheen" aria-hidden />}
       </div>
 
-      {/* Caption — bag charms render image-only (title stays in the aria-label) */}
-      {collectible.variant === "charm" ? null : (
+      {/* Caption */}
       <div className={cn("flex flex-col gap-0.5 px-3 pb-3 pt-2.5", compact && "px-2 pb-2 pt-1.5")}>
         <span
           className={cn(
@@ -216,7 +215,6 @@ function CollectibleCardInner({
           )}
         </span>
       </div>
-      )}
     </motion.button>
   );
 }
