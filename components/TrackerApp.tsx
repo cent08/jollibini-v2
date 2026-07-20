@@ -1,7 +1,9 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { ChevronDown, SlidersHorizontal } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { Header } from "@/components/Header";
 import { NotesStrip } from "@/components/NotesStrip";
 import { Footer } from "@/components/Footer";
@@ -21,10 +23,17 @@ import { CollectionProvider, useCollection } from "@/lib/store";
 
 function TrackerContent({ availableImages }: { availableImages: string[] }) {
   const { hydrated, owned, query, view } = useCollection();
+  // Mobile-only: filter pills + member tabs collapse behind a toggle.
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const items = useMemo(() => filterAndSort(query, owned), [query, owned]);
   const progress = useMemo(() => computeProgress(owned), [owned]);
   const imageSet = useMemo(() => new Set(availableImages), [availableImages]);
+
+  const activeFilterCount =
+    (query.ownership !== "all" ? 1 : 0) +
+    (query.category !== "all" ? 1 : 0) +
+    (query.member !== "all" ? 1 : 0);
 
   return (
     <div className="relative z-10 flex min-h-screen flex-col">
@@ -41,16 +50,47 @@ function TrackerContent({ availableImages }: { availableImages: string[] }) {
 
         {/* Sticky control bar */}
         <div className="sticky top-3 z-20 mt-8">
-          <div className="glass-strong flex flex-col gap-3 rounded-3xl p-3 sm:p-4">
+          <div className="glass-strong flex flex-col gap-2 rounded-3xl p-3 sm:gap-3 sm:p-4">
             <div className="flex flex-wrap items-center gap-2">
               <SearchBar />
               <div className="ml-auto flex items-center gap-2">
                 <SortMenu />
                 <ViewToggle />
                 <ImportExportMenu />
+                {/* Mobile-only expand/collapse for filters */}
+                <button
+                  type="button"
+                  onClick={() => setFiltersOpen((v) => !v)}
+                  aria-expanded={filtersOpen}
+                  aria-label={`${filtersOpen ? "Hide" : "Show"} filters${activeFilterCount ? ` (${activeFilterCount} active)` : ""}`}
+                  className="relative flex h-10 items-center gap-1.5 rounded-full border border-line bg-bg-overlay/60 px-3 text-sm text-text-mid transition-colors duration-200 hover:text-text-hi sm:hidden"
+                >
+                  <SlidersHorizontal className="size-4" aria-hidden />
+                  <ChevronDown
+                    aria-hidden
+                    className={cn(
+                      "size-3.5 transition-transform duration-300",
+                      filtersOpen && "rotate-180",
+                    )}
+                  />
+                  {activeFilterCount > 0 && (
+                    <span
+                      aria-hidden
+                      className="absolute -right-0.5 -top-0.5 flex size-4 items-center justify-center rounded-full bg-primary text-[0.6rem] font-semibold text-cream"
+                    >
+                      {activeFilterCount}
+                    </span>
+                  )}
+                </button>
               </div>
             </div>
-            <div className="flex flex-col gap-2">
+            {/* Collapsed on mobile unless toggled; always visible from sm up */}
+            <div
+              className={cn(
+                "flex-col gap-2",
+                filtersOpen ? "flex" : "hidden sm:flex",
+              )}
+            >
               <FilterBar />
               <MemberTabs />
             </div>
