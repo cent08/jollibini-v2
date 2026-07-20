@@ -40,14 +40,13 @@ import type { Collectible, Member } from "@/lib/types";
    exact filenames below and they appear with no code changes.
    Until a file exists, a styled placeholder renders instead.
 
-   Current photocard images are crops from fan reference photos in
-   /reference (low resolution — replace with proper scans anytime).
-   Solo cards + OT8 come from a labeled guide sheet (unambiguous).
-   Pair cards were matched to set names via the labeled sleeve
-   packaging photos; pc_gwen_pair was assigned by elimination.
-   Bag charm images are crops of each charm cluster hanging next
-   to its labeled sleeve (unambiguous mapping); a few include the
-   source photo's black scribble mark.
+   Solo/pair photocard images are crops from the high-quality card
+   spreads in "/new pictures" (matched 1:1 against the previous
+   verified crops). Bag charm images are crops of the per-member
+   charm photos in the same folder (member name printed on each
+   chibi charm — unambiguous). The OT8 group card still uses the
+   older guide-sheet crop; replace pc_group_ot8.jpg when a better
+   shot exists.
    ============================================================ */
 
 /** Official collectible set name per member (verified from packaging). */
