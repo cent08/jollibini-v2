@@ -18,16 +18,21 @@ import type { Collectible, Member } from "@/lib/types";
        Sheena  → SheeNuggets
    - Photocards: 8 solo + 8 pair (duo) + 1 rare OT8 group = 17.
      Each pair card is sleeved under one member's set name.
+   - Pair card duos (confirmed by the collection owner):
+       AiahmBurger sleeve     → AiahCey  (Aiah & Stacey)
+       ChoColet Sundae sleeve → JhoCey   (Jhoanna & Stacey)
+       Peach Maloi Pie sleeve → MaloShee (Maloi & Sheena)
+       Jolly SpaGwentti sleeve→ MaColet  (Colet & Maloi)
+       BurgerStaku sleeve     → MikAiah  (Aiah & Mikha)
+       Mikhatdog sleeve       → MikGwen  (Gwen & Mikha)
+       ChickenJho sleeve      → JhoLet   (Jhoanna & Colet)
+       SheeNuggets sleeve     → Hambebe  (Gwen & Sheena)
    - Bag charms: 8 (chibi member art + food charm + JolliBINI
      logo charm), one per set.
    - Each random Collectible Set = 1 bag charm + 1 photocard.
      Bundle A ₱269 (1 set) / Bundle B ₱399 (2 sets).
 
-   UNVERIFIED (edit in place once confirmed):
-   - The partner member on each pair photocard. Pair cards
-     currently list only their anchor member in `members`; add
-     the partner to the array once identified and member
-     filtering/search will pick it up automatically.
+   UNVERIFIED:
    - memberColors are fan-associated accents used for
      placeholder art, not confirmed official colors.
 
@@ -83,19 +88,33 @@ const soloPhotocards: Collectible[] = (Object.keys(SET_NAMES) as Member[]).map(
   }),
 );
 
-// Pair partners unverified — see header note. Add the second member
-// to `members` once confirmed, e.g. members: ["Aiah", "Maloi"].
-const pairPhotocards: Collectible[] = (Object.keys(SET_NAMES) as Member[]).map(
-  (member) => ({
-    id: `pc_${slug(member)}_pair`,
-    members: [member],
-    category: "Photocard",
-    variant: "pair",
-    title: `${SET_NAMES[member]} — Pair Photocard`,
-    image: `/assets/images/photocards/pc_${slug(member)}_pair.jpg`,
-    rarity: "standard",
-  }),
-);
+// Pair duos confirmed by the collection owner. IDs and image filenames
+// keep their original sleeve-set anchors (pc_<sleeve-member>_pair) so
+// saved progress and swapped-in images stay valid.
+const pair = (
+  sleeveMember: Member,
+  shipName: string,
+  members: [Member, Member],
+): Collectible => ({
+  id: `pc_${slug(sleeveMember)}_pair`,
+  members,
+  category: "Photocard",
+  variant: "pair",
+  title: `${shipName} Photocard`,
+  image: `/assets/images/photocards/pc_${slug(sleeveMember)}_pair.jpg`,
+  rarity: "standard",
+});
+
+const pairPhotocards: Collectible[] = [
+  pair("Aiah", "AiahCey", ["Aiah", "Stacey"]), // AiahmBurger sleeve
+  pair("Colet", "JhoCey", ["Jhoanna", "Stacey"]), // ChoColet Sundae sleeve
+  pair("Maloi", "MaloShee", ["Maloi", "Sheena"]), // Peach Maloi Pie sleeve
+  pair("Gwen", "MaColet", ["Colet", "Maloi"]), // Jolly SpaGwentti sleeve
+  pair("Stacey", "MikAiah", ["Aiah", "Mikha"]), // BurgerStaku sleeve
+  pair("Mikha", "MikGwen", ["Gwen", "Mikha"]), // Mikhatdog sleeve
+  pair("Jhoanna", "JhoLet", ["Jhoanna", "Colet"]), // ChickenJho sleeve
+  pair("Sheena", "Hambebe", ["Gwen", "Sheena"]), // SheeNuggets sleeve
+];
 
 const groupPhotocard: Collectible = {
   id: "pc_group_ot8",

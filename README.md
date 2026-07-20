@@ -9,7 +9,7 @@ A premium digital collector's album for the official **JolliBINI V2** collectibl
 
 Official set names (verified from packaging): AiahmBurger (Aiah), ChoColet Sundae (Colet), Peach Maloi Pie (Maloi), Jolly SpaGwentti (Gwen), BurgerStaku (Stacey), Mikhatdog (Mikha), ChickenJho (Jhoanna), SheeNuggets (Sheena).
 
-The full dataset lives in [lib/data/collectibles.ts](lib/data/collectibles.ts) with notes on what is verified vs. still unconfirmed (pair-card partners).
+Pair photocards use their duo ship names — AiahCey, JhoCey, MaloShee, MaColet, MikAiah, MikGwen, JhoLet, Hambebe — and both members on a card count for member filtering. The full dataset lives in [lib/data/collectibles.ts](lib/data/collectibles.ts).
 
 ## Collectible images
 
